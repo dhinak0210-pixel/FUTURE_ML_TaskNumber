@@ -1,0 +1,32 @@
+# Default values for luxury-forecasting.
+replicaCount: 3
+
+image:
+  repository: your-registry/luxury-forecasting-api
+  pullPolicy: IfNotPresent
+  tag: "latest"
+
+service:
+  type: LoadBalancer
+  port: 80
+
+resources:
+  limits:
+    cpu: 2000m
+    memory: 4Gi
+  requests:
+    cpu: 1000m
+    memory: 2Gi
+
+autoscaling:
+  enabled: true
+  minReplicas: 2
+  maxReplicas: 10
+  targetCPUUtilizationPercentage: 80
+  targetMemoryUtilizationPercentage: 80
+
+env:
+  ENVIRONMENT: production
+  REDIS_URL: "redis://luxury-feature-store:6379"
+  DB_URL: "postgresql://admin@luxury-intelligence-db:5432/luxury_forecasting"
+  SLACK_WEBHOOK_URL: "" # To be provided via secrets

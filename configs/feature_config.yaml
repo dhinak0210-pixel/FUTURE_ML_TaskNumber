@@ -1,0 +1,296 @@
+# Feature Engineering Configuration
+
+# Temporal Features
+temporal_features:
+  enabled: true
+  
+  # Date Components
+  date_components:
+    - day_of_week
+    - day_of_month
+    - day_of_year
+    - week_of_year
+    - month
+    - quarter
+    - year
+    - is_weekend
+    - is_month_start
+    - is_month_end
+    - is_quarter_start
+    - is_quarter_end
+  
+  # Cyclical Encoding
+  cyclical_encoding:
+    enabled: true
+    features:
+      - day_of_week
+      - day_of_month
+      - month
+      - day_of_year
+  
+  # Holiday Features
+  holidays:
+    enabled: true
+    countries: [US, UK, CA]
+    custom_holidays:
+      - name: "Black Friday"
+        offset_from: thanksgiving
+        offset_days: 1
+      - name: "Cyber Monday"
+        offset_from: thanksgiving
+        offset_days: 4
+    features:
+      - is_holiday
+      - days_to_next_holiday
+      - days_from_last_holiday
+      - holiday_name
+      - is_holiday_week
+  
+  # Trend Features
+  trend:
+    enabled: true
+    methods:
+      - linear_regression_slope
+      - exponential_smoothing
+    windows: [7, 14, 30, 90]
+  
+  # Seasonality Features
+  seasonality:
+    enabled: true
+    fourier_terms:
+      yearly: 10
+      quarterly: 5
+      monthly: 3
+    decomposition:
+      method: stl
+      seasonal: 7
+
+# Lag Features
+lag_features:
+  enabled: true
+  lags: [1, 7, 14, 30, 60, 90, 365]
+  target_variable: sales
+  additional_variables:
+    - inventory_level
+    - price
+    - promotion_active
+
+# Rolling Window Features
+rolling_features:
+  enabled: true
+  
+  # Rolling Statistics
+  statistics:
+    - mean
+    - median
+    - std
+    - min
+    - max
+    - sum
+    - skew
+    - kurt
+  
+  windows: [7, 14, 30, 60, 90]
+  
+  # Expanding Windows
+  expanding:
+    enabled: true
+    statistics:
+      - mean
+      - std
+      - sum
+
+# Growth Features
+growth_features:
+  enabled: true
+  periods:
+    - 7   # Week-over-week
+    - 30  # Month-over-month
+    - 90  # Quarter-over-quarter
+    - 365 # Year-over-year
+  metrics:
+    - absolute_change
+    - percentage_change
+    - log_change
+
+# Exogenous Features
+exogenous_features:
+  
+  # Weather Features
+  weather:
+    enabled: true
+    features:
+      - temperature
+      - precipitation
+      - humidity
+      - wind_speed
+      - weather_condition
+    aggregation: daily
+    lag_days: 1
+  
+  # Marketing Features
+  marketing:
+    enabled: true
+    features:
+      - ad_spend
+      - campaign_active
+      - discount_depth
+      - promotion_type
+      - email_sent
+      - social_media_impressions
+  
+  # Economic Indicators
+  economic:
+    enabled: true
+    features:
+      - cpi_index
+      - unemployment_rate
+      - consumer_confidence
+      - stock_market_index
+    frequency: monthly
+  
+  # Competitor Features
+  competitor:
+    enabled: false
+    features:
+      - competitor_price_index
+      - competitor_promotion_active
+      - market_share
+  
+  # Events
+  events:
+    enabled: true
+    features:
+      - local_events
+      - school_vacation
+      - pay_day_proximity
+      - sporting_events
+      - concerts
+
+# Categorical Features
+categorical_features:
+  enabled: true
+  
+  # Embedding Configuration
+  embeddings:
+    enabled: true
+    method: learned  # learned, target_encoding, frequency
+    embedding_dims:
+      store_id: 16
+      product_id: 32
+      category_id: 16
+      region_id: 8
+      supplier_id: 8
+  
+  # Target Encoding
+  target_encoding:
+    enabled: true
+    smoothing: 10
+    min_samples_leaf: 1
+  
+  # Frequency Encoding
+  frequency_encoding:
+    enabled: true
+
+# Interaction Features
+interaction_features:
+  enabled: true
+  max_degree: 2
+  feature_pairs:
+    - [price, promotion_active]
+    - [day_of_week, is_holiday]
+    - [temperature, is_weekend]
+    - [category_id, season]
+
+# Feature Selection
+feature_selection:
+  enabled: true
+  method: importance  # importance, correlation, recursive
+  
+  # Importance-based
+  importance_threshold: 0.01
+  max_features: 100
+  
+  # Correlation-based
+  correlation_threshold: 0.95
+  
+  # Recursive Feature Elimination
+  rfe:
+    enabled: false
+    n_features_to_select: 50
+    step: 5
+
+# Feature Scaling
+feature_scaling:
+  enabled: true
+  method: standard  # standard, minmax, robust
+  
+  # Per-feature scaling
+  custom_scaling:
+    sales: log1p
+    price: standard
+    temperature: minmax
+
+# Feature Store Configuration
+feature_store:
+  provider: feast
+  online_store: redis
+  offline_store: postgresql
+  
+  # Feature Versioning
+  versioning:
+    enabled: true
+    strategy: timestamp
+  
+  # Feature Freshness
+  freshness:
+    max_age_hours: 24
+    alert_on_stale: true
+  
+  # Feature Validation
+  validation:
+    enabled: true
+    schema_validation: true
+    range_checks: true
+    null_checks: true
+
+# Data Quality
+data_quality:
+  
+  # Missing Value Handling
+  missing_values:
+    strategy: auto  # auto, drop, impute
+    imputation_method: mice  # mice, mean, median, forward_fill
+    max_missing_ratio: 0.1
+  
+  # Outlier Detection
+  outliers:
+    enabled: true
+    method: isolation_forest  # isolation_forest, zscore, iqr
+    contamination: 0.01
+    action: flag  # flag, remove, cap
+  
+  # Anomaly Detection
+  anomalies:
+    enabled: true
+    threshold: 3.0  # standard deviations
+    window: 30
+
+# Performance Optimization
+optimization:
+  
+  # Caching
+  cache_features: true
+  cache_ttl: 3600
+  
+  # Parallel Processing
+  n_jobs: -1
+  
+  # Memory Management
+  chunking:
+    enabled: true
+    chunk_size: 10000
+  
+  # Feature Computation
+  lazy_loading: true
+  incremental_updates: true

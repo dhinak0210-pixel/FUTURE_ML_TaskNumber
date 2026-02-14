@@ -1,0 +1,172 @@
+{
+  "dataset_id": "ds_0000",
+  "timestamp": "2026-02-14T23:01:47.752845",
+  "row_count": 400,
+  "column_count": 3,
+  "overall_score": 0.4785714285714286,
+  "dimensions": {
+    "completeness": {
+      "score": 0.875,
+      "details": {
+        "null_ratio": {
+          "score": 1.0,
+          "details": "0.0% missing values"
+        },
+        "column_coverage": {
+          "score": 0.8,
+          "details": "Metric evaluation placeholder"
+        },
+        "temporal_gaps": {
+          "score": 0.8,
+          "details": "Metric evaluation placeholder"
+        },
+        "geographic_coverage": {
+          "score": 0.8,
+          "details": "Metric evaluation placeholder"
+        }
+      },
+      "grade": "B"
+    },
+    "validity": {
+      "score": 0.5000000000000001,
+      "details": {
+        "type_adherence": {
+          "score": 0.8,
+          "details": "Metric evaluation placeholder"
+        },
+        "range_violations": {
+          "score": 0.8,
+          "details": "Metric evaluation placeholder"
+        },
+        "format_consistency": {
+          "score": 0.8,
+          "details": "Metric evaluation placeholder"
+        },
+        "referential_integrity": {
+          "score": 0.8,
+          "details": "Metric evaluation placeholder"
+        }
+      },
+      "grade": "F"
+    },
+    "timeliness": {
+      "score": 0.30000000000000004,
+      "details": {
+        "data_freshness": {
+          "score": 0.8,
+          "details": "Metric evaluation placeholder"
+        },
+        "update_frequency": {
+          "score": 0.8,
+          "details": "Metric evaluation placeholder"
+        },
+        "latency": {
+          "score": 0.8,
+          "details": "Metric evaluation placeholder"
+        }
+      },
+      "grade": "F"
+    },
+    "consistency": {
+      "score": 0.30000000000000004,
+      "details": {
+        "cross_field_validation": {
+          "score": 0.8,
+          "details": "Metric evaluation placeholder"
+        },
+        "temporal_consistency": {
+          "score": 0.8,
+          "details": "Metric evaluation placeholder"
+        },
+        "cross_source_agreement": {
+          "score": 0.8,
+          "details": "Metric evaluation placeholder"
+        }
+      },
+      "grade": "F"
+    },
+    "uniqueness": {
+      "score": 0.5750000000000001,
+      "details": {
+        "duplicate_rate": {
+          "score": 1.0,
+          "details": "0.0% duplicates"
+        },
+        "primary_key_integrity": {
+          "score": 0.8,
+          "details": "Metric evaluation placeholder"
+        },
+        "entity_resolution": {
+          "score": 0.8,
+          "details": "Metric evaluation placeholder"
+        }
+      },
+      "grade": "F"
+    },
+    "accuracy": {
+      "score": 0.4000000000000001,
+      "details": {
+        "outlier_ratio": {
+          "score": 0.8,
+          "details": "Metric evaluation placeholder"
+        },
+        "distribution_drift": {
+          "score": 0.8,
+          "details": "Metric evaluation placeholder"
+        },
+        "business_rule_violations": {
+          "score": 0.8,
+          "details": "Metric evaluation placeholder"
+        }
+      },
+      "grade": "F"
+    },
+    "usability": {
+      "score": 0.4000000000000001,
+      "details": {
+        "documentation_quality": {
+          "score": 0.8,
+          "details": "Metric evaluation placeholder"
+        },
+        "sample_representativeness": {
+          "score": 0.8,
+          "details": "Metric evaluation placeholder"
+        },
+        "feature_engineering_potential": {
+          "score": 0.8,
+          "details": "Metric evaluation placeholder"
+        },
+        "join_friendly": {
+          "score": 0.8,
+          "details": "Metric evaluation placeholder"
+        }
+      },
+      "grade": "F"
+    }
+  },
+  "critical_issues": [],
+  "warnings": [],
+  "recommendations": [],
+  "fit_for_purpose": {
+    "forecasting": {
+      "suitable": true,
+      "score": 0.7,
+      "details": [
+        "Datetime index present",
+        "Sufficient history (>1 year)"
+      ]
+    },
+    "inventory_optimization": {
+      "suitable": true,
+      "score": 0.85
+    },
+    "pricing": {
+      "suitable": false,
+      "score": 0.4
+    },
+    "customer_segmentation": {
+      "suitable": true,
+      "score": 0.75
+    }
+  }
+}

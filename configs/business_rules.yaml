@@ -1,0 +1,293 @@
+# Business Rules Configuration
+
+# Inventory Optimization Rules
+inventory:
+  
+  # Service Level Targets
+  service_level:
+    default: 0.95
+    critical_items: 0.99
+    seasonal_items: 0.90
+    clearance_items: 0.80
+  
+  # Safety Stock Calculation
+  safety_stock:
+    method: dynamic  # dynamic, static, probabilistic
+    z_score_mapping:
+      0.95: 1.645
+      0.99: 2.326
+    min_days_of_supply: 7
+    max_days_of_supply: 90
+    adjustment_factors:
+      high_uncertainty: 1.5
+      supply_chain_risk: 1.3
+      new_product: 2.0
+  
+  # Reorder Point
+  reorder_point:
+    formula: "lead_time_demand + safety_stock"
+    lead_time_buffer: 1.2
+    demand_variability_factor: true
+  
+  # Economic Order Quantity
+  eoq:
+    enabled: true
+    ordering_cost: 50  # USD per order
+    holding_cost_rate: 0.25  # 25% of unit cost per year
+    min_order_quantity: 10
+    max_order_quantity: 10000
+  
+  # Stock Thresholds
+  thresholds:
+    critical_low: 0.2  # 20% of reorder point
+    low: 0.5
+    optimal: 1.0
+    high: 2.0
+    excess: 3.0
+
+# Decision Rules
+decisions:
+  
+  # Procurement Actions
+  procurement:
+    
+    # Emergency Procurement
+    emergency:
+      trigger: "current_stock < safety_stock"
+      quantity_multiplier: 1.5
+      supplier_type: premium_express
+      approval_required: true
+      max_cost_premium: 0.30  # 30% higher cost acceptable
+      notification:
+        - email
+        - sms
+        - slack
+        - pagerduty
+    
+    # Standard Purchase Order
+    standard:
+      trigger: "current_stock < reorder_point"
+      quantity_formula: "max(eoq, reorder_point - current_stock)"
+      supplier_type: preferred_vendor
+      approval_required: false
+      lead_time_days: 14
+      notification:
+        - email
+        - slack
+    
+    # Bulk Order (Discount Opportunity)
+    bulk:
+      trigger: "supplier_discount_available and forecast_high"
+      min_discount_percentage: 0.15
+      max_inventory_increase: 2.0
+      approval_required: true
+      roi_threshold: 0.20
+  
+  # Liquidation Actions
+  liquidation:
+    
+    # Promotion Trigger
+    promotion:
+      trigger: "current_stock > (reorder_point + 2 * safety_stock)"
+      discount_calculation: dynamic
+      max_discount: 0.40
+      channels:
+        - email
+        - paid_social
+        - in_store
+      duration_days: 14
+      target_clearance_rate: 0.70
+    
+    # Clearance Sale
+    clearance:
+      trigger: "days_to_expiry < 30 or obsolete_risk > 0.8"
+      discount_range: [0.50, 0.75]
+      approval_required: false
+      accept_loss: true
+      max_loss_percentage: 0.30
+    
+    # Liquidation (Last Resort)
+    liquidation:
+      trigger: "days_to_expiry < 7 or storage_cost_exceeds_value"
+      min_price: variable_cost
+      channels:
+        - liquidation_partners
+        - donation
+      approval_required: true
+  
+  # Dynamic Pricing
+  pricing:
+    enabled: true
+    
+    # Price Optimization
+    optimization:
+      objective: maximize_profit  # maximize_profit, maximize_revenue, maximize_volume
+      elasticity_model: true
+      competitor_pricing: true
+      inventory_level_factor: true
+    
+    # Price Bounds
+    bounds:
+      min_margin: 0.10  # 10% minimum margin
+      max_discount: 0.50
+      max_premium: 0.30
+    
+    # Dynamic Adjustments
+    adjustments:
+      high_demand_premium: 0.15
+      low_demand_discount: 0.20
+      excess_inventory_discount: 0.30
+      stockout_risk_premium: 0.25
+
+# Human-in-the-Loop Gates
+approval_gates:
+  
+  # Financial Impact Thresholds
+  financial:
+    low: 10000      # Auto-approve
+    medium: 50000   # Manager approval
+    high: 100000    # Director approval
+    critical: 500000 # C-level approval
+  
+  # Confidence Thresholds
+  confidence:
+    auto_execute: 0.85
+    manager_review: 0.70
+    director_review: 0.50
+    reject: 0.30
+  
+  # Action Types Requiring Approval
+  action_approval:
+    emergency_procurement: true
+    bulk_orders: true
+    price_increases: true
+    clearance_sales: false
+    standard_po: false
+    promotions: false
+  
+  # Escalation Rules
+  escalation:
+    timeout_hours: 4
+    auto_escalate: true
+    escalation_chain:
+      - manager
+      - director
+      - vp_operations
+
+# Cost Configuration
+costs:
+  
+  # Inventory Costs
+  holding_cost:
+    storage_rate: 0.15  # 15% of unit cost per year
+    insurance_rate: 0.02
+    obsolescence_rate: 0.05
+    capital_cost_rate: 0.03
+  
+  # Stockout Costs
+  stockout:
+    lost_sale_cost: 1.0  # Multiplier of unit price
+    customer_churn_cost: 100  # USD per lost customer
+    reputation_damage: 50
+    expedited_shipping: 25
+  
+  # Ordering Costs
+  ordering:
+    fixed_cost: 50
+    variable_cost_per_unit: 0.50
+    expedited_multiplier: 2.0
+    international_multiplier: 1.5
+
+# Performance Metrics
+metrics:
+  
+  # Inventory Metrics
+  inventory_kpis:
+    - inventory_turnover
+    - days_inventory_outstanding
+    - stockout_rate
+    - fill_rate
+    - carrying_cost_ratio
+    - dead_stock_percentage
+  
+  # Financial Metrics
+  financial_kpis:
+    - gross_margin_roi
+    - working_capital_efficiency
+    - cash_conversion_cycle
+    - inventory_to_sales_ratio
+  
+  # Operational Metrics
+  operational_kpis:
+    - forecast_accuracy
+    - order_fulfillment_rate
+    - supplier_lead_time_variance
+    - emergency_order_frequency
+  
+  # Targets
+  targets:
+    inventory_turnover: 12  # times per year
+    stockout_rate: 0.02     # 2%
+    fill_rate: 0.98         # 98%
+    forecast_accuracy: 0.90 # 90%
+
+# Alert Configuration
+alerts:
+  
+  # Critical Alerts
+  critical:
+    - stockout_imminent
+    - forecast_confidence_low
+    - data_quality_failure
+    - model_performance_degradation
+    - supply_chain_disruption
+  
+  # Warning Alerts
+  warning:
+    - excess_inventory
+    - slow_moving_items
+    - forecast_drift_detected
+    - supplier_delay
+  
+  # Info Alerts
+  info:
+    - promotion_recommended
+    - bulk_order_opportunity
+    - seasonal_demand_approaching
+  
+  # Notification Channels
+  channels:
+    critical:
+      - pagerduty
+      - sms
+      - email
+      - slack
+    warning:
+      - email
+      - slack
+    info:
+      - email
+
+# Compliance & Audit
+compliance:
+  
+  # Audit Logging
+  audit:
+    enabled: true
+    log_all_decisions: true
+    retention_days: 2555  # 7 years
+    include_reasoning: true
+  
+  # Data Retention
+  data_retention:
+    raw_data: 1825  # 5 years
+    processed_data: 1095  # 3 years
+    model_artifacts: 730  # 2 years
+    predictions: 365  # 1 year
+  
+  # Regulatory Compliance
+  regulatory:
+    gdpr_compliant: true
+    sox_compliant: true
+    data_encryption: true
+    access_control: rbac

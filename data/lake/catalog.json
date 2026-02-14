@@ -1,0 +1,272 @@
+{
+  "ds_0009": {
+    "created_at": "2026-02-14T22:11:50.237205",
+    "latest_version": "20260214221150",
+    "versions": {
+      "20260214221150": {
+        "path": "data/lake/raw/ds_0009/20260214221150/data.parquet",
+        "ingested_at": "2026-02-14T22:11:50.237219",
+        "quality_score": 0.4785714285714286,
+        "row_count": 400
+      }
+    }
+  },
+  "ds_0002": {
+    "created_at": "2026-02-14T22:11:50.239776",
+    "latest_version": "20260214230147",
+    "versions": {
+      "20260214221150": {
+        "path": "data/lake/raw/ds_0002/20260214221150/data.parquet",
+        "ingested_at": "2026-02-14T22:11:50.239787",
+        "quality_score": 0.4785714285714286,
+        "row_count": 400
+      },
+      "20260214221441": {
+        "path": "data/lake/raw/ds_0002/20260214221441/data.parquet",
+        "ingested_at": "2026-02-14T22:14:41.851654",
+        "quality_score": 0.4785714285714286,
+        "row_count": 400
+      },
+      "20260214221750": {
+        "path": "data/lake/raw/ds_0002/20260214221750/data.parquet",
+        "ingested_at": "2026-02-14T22:17:50.480725",
+        "quality_score": 0.4785714285714286,
+        "row_count": 400
+      },
+      "20260214222110": {
+        "path": "data/lake/raw/ds_0002/20260214222110/data.parquet",
+        "ingested_at": "2026-02-14T22:21:10.053259",
+        "quality_score": 0.4785714285714286,
+        "row_count": 400
+      },
+      "20260214224149": {
+        "path": "data/lake/raw/ds_0002/20260214224149/data.parquet",
+        "ingested_at": "2026-02-14T22:41:49.363400",
+        "quality_score": 0.4785714285714286,
+        "row_count": 400
+      },
+      "20260214230147": {
+        "path": "data/lake/raw/ds_0002/20260214230147/data.parquet",
+        "ingested_at": "2026-02-14T23:01:47.816399",
+        "quality_score": 0.4785714285714286,
+        "row_count": 400
+      }
+    }
+  },
+  "ds_0006": {
+    "created_at": "2026-02-14T22:11:50.242599",
+    "latest_version": "20260214221150",
+    "versions": {
+      "20260214221150": {
+        "path": "data/lake/raw/ds_0006/20260214221150/data.parquet",
+        "ingested_at": "2026-02-14T22:11:50.242608",
+        "quality_score": 0.4785714285714286,
+        "row_count": 400
+      }
+    }
+  },
+  "ds_0000": {
+    "created_at": "2026-02-14T22:11:50.245222",
+    "latest_version": "20260214230147",
+    "versions": {
+      "20260214221150": {
+        "path": "data/lake/raw/ds_0000/20260214221150/data.parquet",
+        "ingested_at": "2026-02-14T22:11:50.245234",
+        "quality_score": 0.4785714285714286,
+        "row_count": 400
+      },
+      "20260214221441": {
+        "path": "data/lake/raw/ds_0000/20260214221441/data.parquet",
+        "ingested_at": "2026-02-14T22:14:41.845633",
+        "quality_score": 0.4785714285714286,
+        "row_count": 400
+      },
+      "20260214221750": {
+        "path": "data/lake/raw/ds_0000/20260214221750/data.parquet",
+        "ingested_at": "2026-02-14T22:17:50.476122",
+        "quality_score": 0.4785714285714286,
+        "row_count": 400
+      },
+      "20260214222110": {
+        "path": "data/lake/raw/ds_0000/20260214222110/data.parquet",
+        "ingested_at": "2026-02-14T22:21:10.048000",
+        "quality_score": 0.4785714285714286,
+        "row_count": 400
+      },
+      "20260214224149": {
+        "path": "data/lake/raw/ds_0000/20260214224149/data.parquet",
+        "ingested_at": "2026-02-14T22:41:49.358089",
+        "quality_score": 0.4785714285714286,
+        "row_count": 400
+      },
+      "20260214230147": {
+        "path": "data/lake/raw/ds_0000/20260214230147/data.parquet",
+        "ingested_at": "2026-02-14T23:01:47.811005",
+        "quality_score": 0.4785714285714286,
+        "row_count": 400
+      }
+    }
+  },
+  "ds_0005": {
+    "created_at": "2026-02-14T22:11:50.248239",
+    "latest_version": "20260214221150",
+    "versions": {
+      "20260214221150": {
+        "path": "data/lake/raw/ds_0005/20260214221150/data.parquet",
+        "ingested_at": "2026-02-14T22:11:50.248251",
+        "quality_score": 0.4785714285714286,
+        "row_count": 400
+      }
+    }
+  },
+  "ds_0003": {
+    "created_at": "2026-02-14T22:11:50.250695",
+    "latest_version": "20260214230147",
+    "versions": {
+      "20260214221150": {
+        "path": "data/lake/raw/ds_0003/20260214221150/data.parquet",
+        "ingested_at": "2026-02-14T22:11:50.250711",
+        "quality_score": 0.4785714285714286,
+        "row_count": 400
+      },
+      "20260214221441": {
+        "path": "data/lake/raw/ds_0003/20260214221441/data.parquet",
+        "ingested_at": "2026-02-14T22:14:41.848301",
+        "quality_score": 0.4785714285714286,
+        "row_count": 400
+      },
+      "20260214221750": {
+        "path": "data/lake/raw/ds_0003/20260214221750/data.parquet",
+        "ingested_at": "2026-02-14T22:17:50.478369",
+        "quality_score": 0.4785714285714286,
+        "row_count": 400
+      },
+      "20260214222110": {
+        "path": "data/lake/raw/ds_0003/20260214222110/data.parquet",
+        "ingested_at": "2026-02-14T22:21:10.050863",
+        "quality_score": 0.4785714285714286,
+        "row_count": 400
+      },
+      "20260214224149": {
+        "path": "data/lake/raw/ds_0003/20260214224149/data.parquet",
+        "ingested_at": "2026-02-14T22:41:49.360899",
+        "quality_score": 0.4785714285714286,
+        "row_count": 400
+      },
+      "20260214230147": {
+        "path": "data/lake/raw/ds_0003/20260214230147/data.parquet",
+        "ingested_at": "2026-02-14T23:01:47.813865",
+        "quality_score": 0.4785714285714286,
+        "row_count": 400
+      }
+    }
+  },
+  "ds_0008": {
+    "created_at": "2026-02-14T22:11:50.253205",
+    "latest_version": "20260214221150",
+    "versions": {
+      "20260214221150": {
+        "path": "data/lake/raw/ds_0008/20260214221150/data.parquet",
+        "ingested_at": "2026-02-14T22:11:50.253216",
+        "quality_score": 0.4785714285714286,
+        "row_count": 400
+      }
+    }
+  },
+  "ds_0001": {
+    "created_at": "2026-02-14T22:11:50.255665",
+    "latest_version": "20260214230147",
+    "versions": {
+      "20260214221150": {
+        "path": "data/lake/raw/ds_0001/20260214221150/data.parquet",
+        "ingested_at": "2026-02-14T22:11:50.255673",
+        "quality_score": 0.4785714285714286,
+        "row_count": 400
+      },
+      "20260214221441": {
+        "path": "data/lake/raw/ds_0001/20260214221441/data.parquet",
+        "ingested_at": "2026-02-14T22:14:41.808445",
+        "quality_score": 0.4785714285714286,
+        "row_count": 400
+      },
+      "20260214221750": {
+        "path": "data/lake/raw/ds_0001/20260214221750/data.parquet",
+        "ingested_at": "2026-02-14T22:17:50.470401",
+        "quality_score": 0.4785714285714286,
+        "row_count": 400
+      },
+      "20260214222110": {
+        "path": "data/lake/raw/ds_0001/20260214222110/data.parquet",
+        "ingested_at": "2026-02-14T22:21:10.042179",
+        "quality_score": 0.4785714285714286,
+        "row_count": 400
+      },
+      "20260214224149": {
+        "path": "data/lake/raw/ds_0001/20260214224149/data.parquet",
+        "ingested_at": "2026-02-14T22:41:49.321877",
+        "quality_score": 0.4785714285714286,
+        "row_count": 400
+      },
+      "20260214230147": {
+        "path": "data/lake/raw/ds_0001/20260214230147/data.parquet",
+        "ingested_at": "2026-02-14T23:01:47.804615",
+        "quality_score": 0.4785714285714286,
+        "row_count": 400
+      }
+    }
+  },
+  "ds_0007": {
+    "created_at": "2026-02-14T22:11:50.257929",
+    "latest_version": "20260214221150",
+    "versions": {
+      "20260214221150": {
+        "path": "data/lake/raw/ds_0007/20260214221150/data.parquet",
+        "ingested_at": "2026-02-14T22:11:50.257938",
+        "quality_score": 0.4785714285714286,
+        "row_count": 400
+      }
+    }
+  },
+  "ds_0004": {
+    "created_at": "2026-02-14T22:11:50.260373",
+    "latest_version": "20260214230147",
+    "versions": {
+      "20260214221150": {
+        "path": "data/lake/raw/ds_0004/20260214221150/data.parquet",
+        "ingested_at": "2026-02-14T22:11:50.260382",
+        "quality_score": 0.4785714285714286,
+        "row_count": 400
+      },
+      "20260214221441": {
+        "path": "data/lake/raw/ds_0004/20260214221441/data.parquet",
+        "ingested_at": "2026-02-14T22:14:41.811318",
+        "quality_score": 0.4785714285714286,
+        "row_count": 400
+      },
+      "20260214221750": {
+        "path": "data/lake/raw/ds_0004/20260214221750/data.parquet",
+        "ingested_at": "2026-02-14T22:17:50.473687",
+        "quality_score": 0.4785714285714286,
+        "row_count": 400
+      },
+      "20260214222110": {
+        "path": "data/lake/raw/ds_0004/20260214222110/data.parquet",
+        "ingested_at": "2026-02-14T22:21:10.045039",
+        "quality_score": 0.4785714285714286,
+        "row_count": 400
+      },
+      "20260214224149": {
+        "path": "data/lake/raw/ds_0004/20260214224149/data.parquet",
+        "ingested_at": "2026-02-14T22:41:49.325322",
+        "quality_score": 0.4785714285714286,
+        "row_count": 400
+      },
+      "20260214230147": {
+        "path": "data/lake/raw/ds_0004/20260214230147/data.parquet",
+        "ingested_at": "2026-02-14T23:01:47.808039",
+        "quality_score": 0.4785714285714286,
+        "row_count": 400
+      }
+    }
+  }
+}

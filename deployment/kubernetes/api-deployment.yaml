@@ -1,0 +1,61 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: luxury-api
+  namespace: luxury-forecasting
+  labels:
+    app: luxury-api
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: luxury-api
+  template:
+    metadata:
+      labels:
+        app: luxury-api
+    spec:
+      containers:
+      - name: api
+        image: luxury-forecasting-api:latest # Change to your registry/image
+        imagePullPolicy: Always
+        ports:
+        - containerPort: 8000
+        envFrom:
+        - configMapRef:
+            name: forecasting-config
+        - secretRef:
+            name: forecasting-secrets
+        resources:
+          requests:
+            memory: "512Mi"
+            cpu: "500m"
+          limits:
+            memory: "1Gi"
+            cpu: "1000m"
+        livenessProbe:
+          httpGet:
+            path: /health
+            port: 8000
+          initialDelaySeconds: 30
+          periodSeconds: 15
+        readinessProbe:
+          httpGet:
+            path: /health
+            port: 8000
+          initialDelaySeconds: 15
+          periodSeconds: 10
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: luxury-api-service
+  namespace: luxury-forecasting
+spec:
+  type: LoadBalancer
+  selector:
+    app: luxury-api
+  ports:
+  - protocol: TCP
+    port: 80
+    targetPort: 8000

@@ -1,0 +1,22 @@
+2026-02-14 21:47:53.146 | INFO     | pipeline.ingestion.sales_ingestion:main:170 - ============================================================
+2026-02-14 21:47:53.146 | INFO     | pipeline.ingestion.sales_ingestion:main:171 - SALES DATA INGESTION PIPELINE
+2026-02-14 21:47:53.147 | INFO     | pipeline.ingestion.sales_ingestion:main:172 - ============================================================
+2026-02-14 21:47:53.147 | INFO     | pipeline.ingestion.sales_ingestion:__init__:31 - Initialized SalesDataIngestion with output dir: data/raw
+2026-02-14 21:47:53.147 | INFO     | pipeline.ingestion.sales_ingestion:generate_sample_sales_data:48 - Generating sample sales data from 2022-01-01 to 2024-12-31
+2026-02-14 21:47:53.147 | INFO     | pipeline.ingestion.sales_ingestion:generate_sample_sales_data:49 - SKUs: 20, Stores: 10
+2026-02-14 21:47:59.564 | INFO     | pipeline.ingestion.sales_ingestion:generate_sample_sales_data:110 - Generated 219,200 sales records
+2026-02-14 21:47:59.588 | INFO     | pipeline.ingestion.sales_ingestion:add_external_features:124 - Adding external features...
+2026-02-14 21:47:59.606 | INFO     | pipeline.ingestion.sales_ingestion:add_external_features:137 - External features added
+2026-02-14 21:48:00.558 | INFO     | pipeline.ingestion.sales_ingestion:save_data:144 - Data saved to data/raw/sales_data_sample.csv
+2026-02-14 21:48:00.558 | INFO     | pipeline.ingestion.sales_ingestion:save_data:145 - File size: 26.29 MB
+2026-02-14 21:48:00.583 | INFO     | pipeline.ingestion.sales_ingestion:get_data_summary:161 - Data Summary:
+2026-02-14 21:48:00.583 | INFO     | pipeline.ingestion.sales_ingestion:get_data_summary:163 -   total_records: 219200
+2026-02-14 21:48:00.584 | INFO     | pipeline.ingestion.sales_ingestion:get_data_summary:163 -   date_range: 2022-01-01 00:00:00 to 2024-12-31 00:00:00
+2026-02-14 21:48:00.584 | INFO     | pipeline.ingestion.sales_ingestion:get_data_summary:163 -   n_skus: 20
+2026-02-14 21:48:00.584 | INFO     | pipeline.ingestion.sales_ingestion:get_data_summary:163 -   n_stores: 10
+2026-02-14 21:48:00.584 | INFO     | pipeline.ingestion.sales_ingestion:get_data_summary:163 -   total_revenue: 924977127.42
+2026-02-14 21:48:00.584 | INFO     | pipeline.ingestion.sales_ingestion:get_data_summary:163 -   avg_daily_sales: 28710.13544708029
+2026-02-14 21:48:00.584 | INFO     | pipeline.ingestion.sales_ingestion:get_data_summary:163 -   promotion_rate: 0.09886861313868613
+2026-02-14 21:48:00.598 | INFO     | __main__:run:19 - Loading raw data from data/raw/sales_data_sample.csv
+2026-02-14 21:48:00.840 | INFO     | __main__:run:24 - Generating temporal & lag features...
+2026-02-14 21:48:01.364 | SUCCESS  | __main__:run:50 - Feature engineering complete. Saved to data/features/sales_features.parquet
